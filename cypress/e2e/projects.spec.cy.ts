@@ -100,12 +100,14 @@ describe("Projects Page", () => {
 
   it("should select a project and view its tasks", () => {
     cy.contains("button", "Ouvrir").first().click();
+    cy.wait("@getProjectTasks");
     cy.contains("Rédiger spécifications API").should("be.visible");
     cy.contains("Développer écran Dashboard").should("be.visible");
   });
 
   it("should add a new task to the selected project", () => {
     cy.contains("button", "Ouvrir").first().click();
+    cy.wait("@getProjectTasks");
     cy.get('input[placeholder="Nom de la tâche..."]').type("Tester les performances de charge");
     cy.contains("button", "Ajouter").click();
 

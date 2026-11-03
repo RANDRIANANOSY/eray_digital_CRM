@@ -33,7 +33,6 @@ export default function Login() {
   const [forgotOpen, setForgotOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
 
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
@@ -330,7 +329,8 @@ export default function Login() {
                     admin@eray.com
                   </div>
                   <div className="text-[11px] text-muted-foreground mt-0.5">
-                    Mot de passe : <span className="font-mono text-foreground/80 font-medium">Demo1234!</span>
+                    Mot de passe :{" "}
+                    <span className="font-mono text-foreground/80 font-medium">Demo1234!</span>
                   </div>
                 </button>
 
@@ -353,12 +353,12 @@ export default function Login() {
                     yanis@eray.com
                   </div>
                   <div className="text-[11px] text-muted-foreground mt-0.5">
-                    Mot de passe : <span className="font-mono text-foreground/80 font-medium">Demo1234!</span>
+                    Mot de passe :{" "}
+                    <span className="font-mono text-foreground/80 font-medium">Demo1234!</span>
                   </div>
                 </button>
               </div>
             </div>
-
           </div>
         </div>
       </div>

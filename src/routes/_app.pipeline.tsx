@@ -99,9 +99,7 @@ export default function PipelinePage() {
   const weighted = filteredDeals.reduce((s, d) => s + (d.amount * d.probability) / 100, 0);
   const conversionRate =
     filteredDeals.length > 0
-      ? Math.round(
-          (filteredDeals.filter((d) => d.isWon).length / filteredDeals.length) * 100,
-        )
+      ? Math.round((filteredDeals.filter((d) => d.isWon).length / filteredDeals.length) * 100)
       : 0;
 
   const handleDrop = async (deal: OpportunityDto, newStage: OpportunityStage) => {
@@ -184,7 +182,9 @@ export default function PipelinePage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">Affaires actives</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                Affaires actives
+              </p>
               <p className="text-lg font-bold mt-0.5">{filteredDeals.length}</p>
             </div>
             <span className="h-8 w-8 rounded-lg bg-primary/10 text-primary grid place-items-center font-bold text-xs">
@@ -193,7 +193,9 @@ export default function PipelinePage() {
           </div>
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">CA Potentiel Brut</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                CA Potentiel Brut
+              </p>
               <p className="text-lg font-bold text-amber-600 mt-0.5">
                 {(total / 1000).toFixed(0)} K MGA
               </p>
@@ -204,7 +206,9 @@ export default function PipelinePage() {
           </div>
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">CA Pondéré (Prévision)</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                CA Pondéré (Prévision)
+              </p>
               <p className="text-lg font-bold text-indigo-600 mt-0.5">
                 {(weighted / 1000).toFixed(0)} K MGA
               </p>
@@ -215,7 +219,9 @@ export default function PipelinePage() {
           </div>
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">Gagné ({conversionRate}%)</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                Gagné ({conversionRate}%)
+              </p>
               <p className="text-lg font-bold text-emerald-600 mt-0.5">
                 {(won / 1000).toFixed(0)} K MGA
               </p>

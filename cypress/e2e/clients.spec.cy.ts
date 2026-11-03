@@ -166,8 +166,8 @@ describe("Clients Page", () => {
   it("should view details, edit, and delete client using action dropdown", () => {
     const ACTION_MENU_ICON = 'svg[class*="lucide-more-horizontal"], svg[class*="lucide-ellipsis"]';
 
-    // 1. View details via "Ouvrir" link
-    cy.contains("Mock Prospect One").parents("tr").contains("a", "Ouvrir").click();
+    // 1. View details via "Voir" link
+    cy.contains("Mock Prospect One").parents("tr").contains("a", "Voir").click();
 
     cy.url().should("include", "/clients/");
     cy.contains("Mock Prospect One").should("be.visible");

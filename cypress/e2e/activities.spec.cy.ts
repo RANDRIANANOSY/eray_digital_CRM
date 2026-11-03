@@ -135,9 +135,9 @@ describe("Activities Page with Mocked Data", () => {
     cy.contains("Détails de l'activité").should("be.visible");
     cy.contains("Discussion about software integration").should("be.visible");
 
-    // Fermeture de la modale en cliquant sur l'overlay
-    cy.get('[role="dialog"]').parent().click({ force: true });
-    cy.get('[role="dialog"]').should("not.exist");
+    // Fermeture de la modale en appuyant sur Echap
+    cy.get("body").type("{esc}");
+    cy.contains("Détails de l'activité").should("not.exist");
 
     // 2. Modify Activity
     cy.contains("Appel de Qualification")
@@ -179,6 +179,7 @@ describe("Activities Page with Mocked Data", () => {
     cy.get("[data-radix-popper-content-wrapper] select").eq(2).select("1");
     cy.contains("Envoi Devis Alpha").should("be.visible");
 
+    cy.get("body").type("{esc}");
     cy.contains("button", "Effacer").click();
     cy.contains("Appel de Qualification").should("be.visible");
     cy.contains("Envoi Devis Alpha").should("be.visible");

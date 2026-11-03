@@ -112,7 +112,9 @@ export default function Dashboard() {
     // Progression mensuelle dynamique par défaut
     const now = new Date();
     const mockTrend: Record<string, number> = {};
-    const wave = [32000, 48000, 42000, 75000, 64000, 110000, 85000, 135000, 95000, 160000, 125000, 185000];
+    const wave = [
+      32000, 48000, 42000, 75000, 64000, 110000, 85000, 135000, 95000, 160000, 125000, 185000,
+    ];
     for (let i = 11; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
@@ -144,7 +146,9 @@ export default function Dashboard() {
       .slice(0, 5);
   }, [stats]);
 
-  const [revenuePeriod, setRevenuePeriod] = useState<"reel" | "mois" | "6mois" | "12mois">("12mois");
+  const [revenuePeriod, setRevenuePeriod] = useState<"reel" | "mois" | "6mois" | "12mois">(
+    "12mois",
+  );
   const [pipelinePeriod, setPipelinePeriod] = useState<"reel" | "mois">("reel");
 
   const filteredRevenueSeries = useMemo(() => {
@@ -199,8 +203,8 @@ export default function Dashboard() {
     }
     // "Ce mois" : met l'accent sur les étapes décisives de clôture du mois
     const closingStages = ["Négociation", "Proposition", "Contrat signé", "Vente gagnée"];
-    const entries = Object.entries(stats.opportunitiesByStage).filter(([stage, count]) =>
-      count > 0 && (closingStages.includes(stage) || true),
+    const entries = Object.entries(stats.opportunitiesByStage).filter(
+      ([stage, count]) => count > 0 && (closingStages.includes(stage) || true),
     );
     const total = entries.reduce((acc, [, count]) => acc + count, 0);
     if (total === 0) return pipelineDistribution;
@@ -279,9 +283,7 @@ export default function Dashboard() {
       {/* ── 4 Primary KPI Cards (Compact & Épuré, sans surcharge de couleur) ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {statsLoading ? (
-          Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-24 rounded-2xl" />
-          ))
+          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-2xl" />)
         ) : (
           <>
             {/* Card 1: CA Signé */}
@@ -370,9 +372,7 @@ export default function Dashboard() {
       {/* ── 3 Secondary Metrics (Compact & Harmonieux) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {statsLoading ? (
-          Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-20 rounded-2xl" />
-          ))
+          Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 rounded-2xl" />)
         ) : (
           <>
             {/* Prospects Card */}
@@ -600,11 +600,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Card 1: Tâches du jour & Rendez-vous */}
         <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100/90 dark:border-slate-800 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.04)]">
-          <SectionHeader
-            title="Tâches du jour"
-            count={todayTasks?.meta.total}
-            link="/activities"
-          />
+          <SectionHeader title="Tâches du jour" count={todayTasks?.meta.total} link="/activities" />
 
           {/* Overdue alert if any */}
           {overdue && overdue.items.length > 0 && (
@@ -821,21 +817,11 @@ export default function Dashboard() {
   );
 }
 
-function SectionHeader({
-  title,
-  count,
-  link,
-}: {
-  title: string;
-  count?: number;
-  link?: string;
-}) {
+function SectionHeader({ title, count, link }: { title: string; count?: number; link?: string }) {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">
-          {title}
-        </h3>
+        <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">{title}</h3>
         {count !== undefined && (
           <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
             {count}
@@ -1011,7 +997,20 @@ function RevenueChart({ series }: { series: Record<string, number> }) {
     const parts = key.split("-");
     if (parts.length < 2) return key;
     const m = parseInt(parts[1], 10);
-    const months = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+    const months = [
+      "Jan",
+      "Fév",
+      "Mar",
+      "Avr",
+      "Mai",
+      "Juin",
+      "Juil",
+      "Août",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Déc",
+    ];
     return months[(m - 1) % 12] ?? key;
   }
 

@@ -176,7 +176,9 @@ export default function ClientsPage() {
         <div>
           <h1 className="text-2xl lg:text-3xl font-bold">Clients & Prospects</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            {data ? `${data.meta.total} contacts enregistrés • Valeur totale : ${(data.items.reduce((s, c) => s + c.value, 0) / 1000).toFixed(0)} K MGA` : "Chargement…"}
+            {data
+              ? `${data.meta.total} contacts enregistrés • Valeur totale : ${(data.items.reduce((s, c) => s + c.value, 0) / 1000).toFixed(0)} K MGA`
+              : "Chargement…"}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -195,7 +197,9 @@ export default function ClientsPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-fade-in-up">
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">Total Contacts</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                Total Contacts
+              </p>
               <p className="text-lg font-bold mt-0.5">{data.meta.total}</p>
             </div>
             <span className="h-8 w-8 rounded-lg bg-primary/10 text-primary grid place-items-center font-bold text-xs">
@@ -215,7 +219,9 @@ export default function ClientsPage() {
           </div>
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">Clients Actifs / VIP</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                Clients Actifs / VIP
+              </p>
               <p className="text-lg font-bold text-emerald-600 mt-0.5">
                 {data.items.filter((c) => c.status === "actif" || c.status === "vip").length}
               </p>
@@ -226,7 +232,9 @@ export default function ClientsPage() {
           </div>
           <div className="card-elegant p-3 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground uppercase">Portefeuille page</p>
+              <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                Portefeuille page
+              </p>
               <p className="text-lg font-bold text-primary mt-0.5">
                 {(data.items.reduce((s, c) => s + c.value, 0) / 1000).toFixed(0)} K MGA
               </p>
@@ -347,21 +355,32 @@ export default function ClientsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted/40 border-b border-border/70">
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">Client</th>
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">Entreprise</th>
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">Statut</th>
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">Priorité</th>
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">Responsable</th>
-                  <th className="text-right font-medium text-muted-foreground px-4 py-2.5">Valeur</th>
-                  <th className="text-right font-medium text-muted-foreground px-4 py-2.5">Actions</th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">
+                    Client
+                  </th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">
+                    Entreprise
+                  </th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">
+                    Statut
+                  </th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">
+                    Priorité
+                  </th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2.5">
+                    Responsable
+                  </th>
+                  <th className="text-right font-medium text-muted-foreground px-4 py-2.5">
+                    Valeur
+                  </th>
+                  <th className="text-right font-medium text-muted-foreground px-4 py-2.5">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
                 {data.items.map((c) => (
-                  <tr
-                    key={c.id}
-                    className="hover:bg-muted/20 transition-colors"
-                  >
+                  <tr key={c.id} className="hover:bg-muted/20 transition-colors">
                     <td className="px-4 py-2.5">
                       <Link to={`/clients/${c.id}`} className="flex items-center gap-3 min-w-0">
                         <Avatar className="h-9 w-9 shrink-0">
@@ -373,7 +392,9 @@ export default function ClientsPage() {
                           <div className="font-medium hover:text-primary transition-colors truncate">
                             {c.name}
                           </div>
-                          <div className="text-xs text-muted-foreground truncate">{c.role || "—"}</div>
+                          <div className="text-xs text-muted-foreground truncate">
+                            {c.role || "—"}
+                          </div>
                         </div>
                       </Link>
                     </td>

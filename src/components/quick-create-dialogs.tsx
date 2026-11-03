@@ -193,11 +193,7 @@ export function NewClientDialog(props: BaseProps) {
               <OwnerSelect name="ownerId" />
             </Field>
             <Field label="Tags (séparés par virgules)">
-              <input
-                name="tags"
-                className={inputCls}
-                placeholder="Ex : PME, Lead chaud, B2B"
-              />
+              <input name="tags" className={inputCls} placeholder="Ex : PME, Lead chaud, B2B" />
             </Field>
             <Field label="Adresse / Ville" className="col-span-2">
               <input name="address" className={inputCls} placeholder="Antananarivo, Madagascar" />
