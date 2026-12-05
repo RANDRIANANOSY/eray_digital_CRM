@@ -6,15 +6,16 @@ import istanbul from "vite-plugin-istanbul";
 
 export default defineConfig(({ command }) => {
   const isProd = command === "build";
+  const isVercel = Boolean(process.env.VERCEL);
   // Istanbul instrumentation is only needed for Cypress coverage runs (which
   // start the dev server). Keeping it out of production builds avoids shipping
   // instrumentation code and speeds up the bundle.
   const enableCoverage = !isProd;
 
   return {
-    base: command === "serve" ? "/" : "/app/",
+    base: command === "serve" || isVercel ? "/" : "/app/",
     build: {
-      outDir: "../back/public/app",
+      outDir: isVercel ? "dist" : "../back/public/app",
       emptyOutDir: true,
       // Broad evergreen browser support (Chrome/Edge 87+, Firefox 78+, Safari 14+).
       target: ["es2020", "chrome87", "edge88", "firefox78", "safari14"],

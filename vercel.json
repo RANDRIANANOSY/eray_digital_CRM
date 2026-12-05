@@ -1,3 +1,10 @@
 {
-  "outputDirectory": "dist"
+  "buildCommand": "vite build --outDir dist --base /",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
 }
