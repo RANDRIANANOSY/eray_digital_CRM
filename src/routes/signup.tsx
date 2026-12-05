@@ -1,20 +1,10 @@
 import { useState, FormEvent, useMemo } from "react";
 import { useNavigate, Link } from "react-router";
-import {
-  User,
-  Briefcase,
-  CheckCircle,
-  Info,
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-  ShieldAlert,
-} from "lucide-react";
+import { User, Briefcase, CheckCircle, Info, Lock, Mail, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
-import logoUrl from "@/assets/eray.jpg";
 import { useRegister } from "@/hooks/api/useAuth";
 import { ApiError } from "@/lib/api";
+import { AuthSplitLayout } from "@/components/auth-split-layout";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -119,338 +109,272 @@ export default function Signup() {
   const isLoading = registerMutation.isPending;
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 md:p-10 bg-slate-100 dark:bg-slate-950 transition-colors duration-500 font-sans">
-      {/* Outer Split Card Container */}
-      <div className="w-full max-w-4xl bg-white dark:bg-card rounded-[32px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[620px] border border-slate-100 dark:border-border/20">
-        {/* LEFT PANEL - Gradient Blue with Logo & Decorative Cloud Wave */}
-        <div className="relative w-full md:w-5/12 bg-gradient-to-br from-[#0052D4] via-[#4364F7] to-[#6FB1FC] p-8 md:p-10 text-white flex flex-col justify-between items-center text-center overflow-hidden min-h-[260px] md:min-h-[620px]">
-          {/* Background circles for soft ambient glow */}
-          <div className="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
+    <AuthSplitLayout
+      welcomeTitle="Rejoignez"
+      headline="Eray Digital CRM"
+      description="Créez votre compte commercial pour centraliser vos clients, relances et devis en un seul endroit."
+      compact
+    >
+      <div className="mb-5 text-left">
+        <h2 className="text-2xl sm:text-[26px] font-bold text-slate-900 dark:text-foreground tracking-tight font-display">
+          Créer un compte
+        </h2>
+        <p className="text-xs text-slate-400 dark:text-muted-foreground mt-1">
+          Remplissez les informations ci-dessous pour vous inscrire
+        </p>
+      </div>
 
-          {/* Top Welcome Title */}
-          <div className="z-10 w-full pt-2">
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white/95 font-display">
-              Rejoignez
-            </h2>
-          </div>
+      {/* Feedback panels */}
+      {error && (
+        <div className="bg-red-500/10 text-red-600 dark:bg-red-500/15 dark:text-red-400 px-3.5 py-2.5 rounded-lg text-xs font-semibold mb-4 border-l-4 border-l-red-600 text-left flex items-start gap-2.5">
+          <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>{error}</span>
+        </div>
+      )}
 
-          {/* Center Logo & Brand Info */}
-          <div className="z-10 flex flex-col items-center my-auto py-6">
-            <div className="h-24 w-24 rounded-full bg-white shadow-xl flex items-center justify-center mb-5 p-2.5 transition-transform duration-300 hover:scale-105">
-              <img src={logoUrl} alt="Eray Logo" className="h-16 w-16 object-contain" />
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-2 font-display">
-              Eray CRM
-            </h1>
-            <p className="text-xs md:text-sm text-blue-100 leading-relaxed max-w-xs font-medium">
-              Créez votre compte et développez votre activité commerciale en toute simplicité.
-            </p>
-          </div>
+      {success && (
+        <div className="bg-green-500/10 text-green-600 dark:bg-green-500/15 dark:text-green-400 px-3.5 py-2.5 rounded-lg text-xs font-semibold mb-4 border-l-4 border-l-green-600 text-left flex items-start gap-2.5 animate-fadeIn">
+          <CheckCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>{success}</span>
+        </div>
+      )}
 
-          {/* Footer note in left panel */}
-          <div className="z-10 text-[11px] text-blue-200/80 font-medium">Version MVP 1.0</div>
-
-          {/* SVG Cloud Wave Divider for Desktop (Right edge of left panel) */}
-          <div className="hidden md:block absolute top-0 bottom-0 -right-1 w-16 h-full pointer-events-none z-20">
-            <svg
-              className="h-full w-full text-white dark:text-card fill-current"
-              viewBox="0 0 100 800"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M100,0 L0,0 C50,60 70,120 30,180 C80,240 60,320 20,380 C70,440 80,520 30,580 C80,640 50,720 0,800 L100,800 Z"
-                className="opacity-30 fill-blue-300"
+      {/* Signup Form */}
+      <form onSubmit={handleSubmit} className="space-y-3 text-left">
+        <div className="flex flex-col sm:flex-row gap-2.5">
+          <div className="flex-1">
+            <label htmlFor="firstName" className="sr-only">
+              Prénom
+            </label>
+            <div className="relative flex items-center bg-slate-100/90 dark:bg-muted/40 rounded-lg border border-transparent focus-within:bg-white dark:focus-within:bg-card focus-within:border-[#0e59a8]/40 focus-within:ring-2 focus-within:ring-[#0e59a8]/15 transition-all">
+              <span className="pl-3 pr-2 text-slate-700 dark:text-slate-300 shrink-0">
+                <User className="h-4 w-4" />
+              </span>
+              <input
+                type="text"
+                id="firstName"
+                placeholder="Prénom"
+                required
+                autoFocus
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                className="w-full py-2.5 pr-3 text-sm bg-transparent outline-none text-slate-900 dark:text-foreground placeholder:text-slate-400"
               />
-              <path d="M100,0 L20,0 C65,70 80,140 40,200 C85,260 70,340 35,400 C80,460 85,540 40,600 C85,660 60,740 20,800 L100,800 Z" />
-            </svg>
+            </div>
           </div>
 
-          {/* SVG Cloud Wave Divider for Mobile (Bottom edge of top blue banner) */}
-          <div className="block md:hidden absolute bottom-0 left-0 right-0 h-10 w-full pointer-events-none z-20 translate-y-[1px]">
-            <svg
-              className="w-full h-full text-white dark:text-card fill-current"
-              viewBox="0 0 800 100"
-              preserveAspectRatio="none"
-            >
-              <path d="M0,0 Q200,80 400,30 Q600,90 800,10 L800,100 L0,100 Z" />
-            </svg>
+          <div className="flex-1">
+            <label htmlFor="lastName" className="sr-only">
+              Nom
+            </label>
+            <div className="relative flex items-center bg-slate-100/90 dark:bg-muted/40 rounded-lg border border-transparent focus-within:bg-white dark:focus-within:bg-card focus-within:border-[#0e59a8]/40 focus-within:ring-2 focus-within:ring-[#0e59a8]/15 transition-all">
+              <input
+                type="text"
+                id="lastName"
+                placeholder="Nom"
+                required
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                className="w-full py-2.5 px-3.5 text-sm bg-transparent outline-none text-slate-900 dark:text-foreground placeholder:text-slate-400"
+              />
+            </div>
           </div>
         </div>
 
-        {/* RIGHT PANEL - Form Container */}
-        <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-10 flex flex-col justify-center bg-white dark:bg-card">
-          <div className="max-w-md mx-auto w-full">
-            <div className="mb-6">
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight font-display mb-1">
-                Créer un compte
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground font-medium">
-                Remplissez les informations ci-dessous pour vous inscrire
+        <div>
+          <label htmlFor="company" className="sr-only">
+            Entreprise
+          </label>
+          <div className="relative flex items-center bg-slate-100/90 dark:bg-muted/40 rounded-lg border border-transparent focus-within:bg-white dark:focus-within:bg-card focus-within:border-[#0e59a8]/40 focus-within:ring-2 focus-within:ring-[#0e59a8]/15 transition-all">
+            <span className="pl-3 pr-2 text-slate-700 dark:text-slate-300 shrink-0">
+              <Briefcase className="h-4 w-4" />
+            </span>
+            <input
+              type="text"
+              id="company"
+              placeholder="Entreprise (optionnel)"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              className="w-full py-2.5 pr-3 text-sm bg-transparent outline-none text-slate-900 dark:text-foreground placeholder:text-slate-400"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="email" className="sr-only">
+            Email professionnel
+          </label>
+          <div className="relative flex items-center bg-slate-100/90 dark:bg-muted/40 rounded-lg border border-transparent focus-within:bg-white dark:focus-within:bg-card focus-within:border-[#0e59a8]/40 focus-within:ring-2 focus-within:ring-[#0e59a8]/15 transition-all">
+            <span className="pl-3 pr-2 text-slate-700 dark:text-slate-300 shrink-0">
+              <Mail className="h-4 w-4" />
+            </span>
+            <input
+              type="email"
+              id="email"
+              placeholder="Email professionnel"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full py-2.5 pr-3 text-sm bg-transparent outline-none text-slate-900 dark:text-foreground placeholder:text-slate-400"
+            />
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2 text-[11px] text-slate-600 dark:text-muted-foreground bg-blue-50/70 dark:bg-muted/30 rounded-lg px-3 py-2 border border-blue-100 dark:border-border/40">
+          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#0e59a8] dark:text-blue-400" />
+          <span>Votre compte sera créé avec le rôle Commercial par défaut.</span>
+        </div>
+
+        <div>
+          <label htmlFor="password" className="sr-only">
+            Mot de passe
+          </label>
+          <div className="relative flex items-center bg-slate-100/90 dark:bg-muted/40 rounded-lg border border-transparent focus-within:bg-white dark:focus-within:bg-card focus-within:border-[#0e59a8]/40 focus-within:ring-2 focus-within:ring-[#0e59a8]/15 transition-all">
+            <span className="pl-3 pr-2 text-slate-700 dark:text-slate-300 shrink-0">
+              <Lock className="h-4 w-4" />
+            </span>
+            <input
+              type={showPassword ? "text" : "password"}
+              id="password"
+              placeholder="Mot de passe"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full py-2.5 pr-2 text-sm bg-transparent outline-none text-slate-900 dark:text-foreground placeholder:text-slate-400"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+              className="pr-3 pl-2 text-[10px] font-bold tracking-wider uppercase text-[#0e59a8] hover:text-[#083c72] dark:text-blue-400 transition-colors focus:outline-none cursor-pointer shrink-0"
+            >
+              {showPassword ? "Masquer" : "Afficher"}
+            </button>
+          </div>
+
+          {/* Password strength meter */}
+          {password.length > 0 && (
+            <div className="space-y-1 pt-1.5 px-0.5">
+              <div className="flex gap-1.5">
+                {[1, 2, 3, 4].map((index) => (
+                  <div
+                    key={index}
+                    className={`h-1 flex-1 rounded-full transition-all duration-300 ${index <= strengthScore
+                        ? strengthDetails.color
+                        : "bg-slate-200 dark:bg-slate-800"
+                      }`}
+                  />
+                ))}
+              </div>
+              <p className="text-[10px] text-muted-foreground font-semibold tracking-wide">
+                Force : {strengthDetails.text}
               </p>
             </div>
+          )}
+        </div>
 
-            {/* Feedback panels */}
-            {error && (
-              <div className="bg-red-500/10 text-red-600 dark:bg-red-500/15 dark:text-red-400 px-4 py-3 rounded-xl text-xs font-semibold mb-4 border-l-4 border-l-red-600 text-left flex items-start gap-2.5">
-                <ShieldAlert className="h-4.5 w-4.5 shrink-0 mt-0.5" />
-                <span>{error}</span>
-              </div>
-            )}
-
-            {success && (
-              <div className="bg-green-500/10 text-green-600 dark:bg-green-500/15 dark:text-green-400 px-4 py-3 rounded-xl text-xs font-semibold mb-4 border-l-4 border-l-green-600 text-left flex items-start gap-2.5 animate-fadeIn">
-                <CheckCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
-                <span>{success}</span>
-              </div>
-            )}
-
-            {/* Signup Form */}
-            <form onSubmit={handleSubmit} className="space-y-3.5 text-left">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <div className="flex-1 space-y-1">
-                  <label
-                    htmlFor="firstName"
-                    className="block font-medium text-xs text-foreground/80 pl-1"
-                  >
-                    Prénom
-                  </label>
-                  <div className="relative group">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary">
-                      <User className="h-4 w-4" />
-                    </span>
-                    <input
-                      type="text"
-                      id="firstName"
-                      placeholder="Jean"
-                      required
-                      autoFocus
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 border border-slate-200 dark:border-border/40 rounded-xl text-sm bg-slate-50/50 dark:bg-muted/20 focus:bg-card focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 outline-none text-foreground"
-                    />
-                  </div>
-                </div>
-                <div className="flex-1 space-y-1">
-                  <label
-                    htmlFor="lastName"
-                    className="block font-medium text-xs text-foreground/80 pl-1"
-                  >
-                    Nom
-                  </label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    placeholder="Dupont"
-                    required
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 border border-slate-200 dark:border-border/40 rounded-xl text-sm bg-slate-50/50 dark:bg-muted/20 focus:bg-card focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 outline-none text-foreground"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="company"
-                  className="block font-medium text-xs text-foreground/80 pl-1"
-                >
-                  Entreprise
-                </label>
-                <div className="relative group">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary">
-                    <Briefcase className="h-4 w-4" />
-                  </span>
-                  <input
-                    type="text"
-                    id="company"
-                    placeholder="Nom de votre entreprise"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 border border-slate-200 dark:border-border/40 rounded-xl text-sm bg-slate-50/50 dark:bg-muted/20 focus:bg-card focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 outline-none text-foreground"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="email"
-                  className="block font-medium text-xs text-foreground/80 pl-1"
-                >
-                  Email professionnel
-                </label>
-                <div className="relative group">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary">
-                    <Mail className="h-4 w-4" />
-                  </span>
-                  <input
-                    type="email"
-                    id="email"
-                    placeholder="exemple@entreprise.fr"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 border border-slate-200 dark:border-border/40 rounded-xl text-sm bg-slate-50/50 dark:bg-muted/20 focus:bg-card focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 outline-none text-foreground"
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2 text-[11px] text-muted-foreground bg-slate-100/70 dark:bg-muted/30 rounded-xl px-3 py-2">
-                <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-primary" />
-                <span>Votre compte sera créé avec le rôle Commercial par défaut.</span>
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="password"
-                  className="block font-medium text-xs text-foreground/80 pl-1"
-                >
-                  Mot de passe
-                </label>
-                <div className="relative group">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary">
-                    <Lock className="h-4 w-4" />
-                  </span>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    id="password"
-                    placeholder="••••••••"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2.5 border border-slate-200 dark:border-border/40 rounded-xl text-sm bg-slate-50/50 dark:bg-muted/20 focus:bg-card focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 outline-none text-foreground"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-
-                {/* Password strength meter */}
-                {password.length > 0 && (
-                  <div className="space-y-1 pt-1 pl-1">
-                    <div className="flex gap-1.5">
-                      {[1, 2, 3, 4].map((index) => (
-                        <div
-                          key={index}
-                          className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                            index <= strengthScore
-                              ? strengthDetails.color
-                              : "bg-slate-200 dark:bg-slate-800"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                    <p className="text-[10px] text-muted-foreground font-semibold tracking-wide">
-                      Force : {strengthDetails.text}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor="confirmPassword"
-                  className="block font-medium text-xs text-foreground/80 pl-1"
-                >
-                  Confirmer le mot de passe
-                </label>
-                <div className="relative group">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary">
-                    <Lock className="h-4 w-4" />
-                  </span>
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    id="confirmPassword"
-                    placeholder="••••••••"
-                    required
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2.5 border border-slate-200 dark:border-border/40 rounded-xl text-sm bg-slate-50/50 dark:bg-muted/20 focus:bg-card focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 outline-none text-foreground"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <label className="flex items-start gap-2 text-xs text-muted-foreground hover:text-foreground cursor-pointer transition-colors pt-1 select-none">
-                <input
-                  type="checkbox"
-                  id="terms"
-                  checked={termsAccepted}
-                  onChange={(e) => setTermsAccepted(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 border-slate-300 rounded accent-primary cursor-pointer shrink-0"
-                />
-                <span>
-                  J'accepte les{" "}
-                  <a href="#" className="text-primary font-semibold hover:underline">
-                    conditions d'utilisation
-                  </a>{" "}
-                  et la{" "}
-                  <a href="#" className="text-primary font-semibold hover:underline">
-                    confidentialité
-                  </a>
-                </span>
-              </label>
-
-              {/* Action Pill Buttons matching template design */}
-              <div className="flex items-center gap-3 pt-3">
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="flex-1 py-3 px-5 bg-gradient-to-r from-[#0052D4] to-[#4364F7] text-white rounded-full text-sm font-semibold cursor-pointer transition-all duration-200 active:scale-[0.98] hover:shadow-lg hover:brightness-105 shadow-md disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
-                  {isLoading ? (
-                    <>
-                      <svg
-                        className="animate-spin h-4 w-4 text-white"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      <span>Création…</span>
-                    </>
-                  ) : (
-                    <span>S'inscrire</span>
-                  )}
-                </button>
-
-                <Link
-                  to="/login"
-                  className="py-3 px-5 border-2 border-slate-200 dark:border-border/40 text-foreground hover:border-primary hover:text-primary rounded-full text-sm font-semibold text-center transition-all duration-200 active:scale-[0.98]"
-                >
-                  Se connecter
-                </Link>
-              </div>
-            </form>
+        <div>
+          <label htmlFor="confirmPassword" className="sr-only">
+            Confirmer le mot de passe
+          </label>
+          <div className="relative flex items-center bg-slate-100/90 dark:bg-muted/40 rounded-lg border border-transparent focus-within:bg-white dark:focus-within:bg-card focus-within:border-[#0e59a8]/40 focus-within:ring-2 focus-within:ring-[#0e59a8]/15 transition-all">
+            <span className="pl-3 pr-2 text-slate-700 dark:text-slate-300 shrink-0">
+              <Lock className="h-4 w-4" />
+            </span>
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              id="confirmPassword"
+              placeholder="Confirmer le mot de passe"
+              required
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className="w-full py-2.5 pr-2 text-sm bg-transparent outline-none text-slate-900 dark:text-foreground placeholder:text-slate-400"
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              aria-label={
+                showConfirmPassword ? "Masquer la confirmation" : "Afficher la confirmation"
+              }
+              className="pr-3 pl-2 text-[10px] font-bold tracking-wider uppercase text-[#0e59a8] hover:text-[#083c72] dark:text-blue-400 transition-colors focus:outline-none cursor-pointer shrink-0"
+            >
+              {showConfirmPassword ? "Masquer" : "Afficher"}
+            </button>
           </div>
         </div>
-      </div>
-    </div>
+
+        <label className="flex items-start gap-2 text-xs text-slate-600 dark:text-muted-foreground hover:text-foreground cursor-pointer transition-colors pt-1 select-none">
+          <input
+            type="checkbox"
+            id="terms"
+            checked={termsAccepted}
+            onChange={(e) => setTermsAccepted(e.target.checked)}
+            className="w-3.5 h-3.5 mt-0.5 border-slate-300 rounded accent-[#084685] cursor-pointer shrink-0"
+          />
+          <span>
+            J&apos;accepte les{" "}
+            <a href="#" className="text-[#0e59a8] dark:text-blue-400 font-semibold hover:underline">
+              conditions d&apos;utilisation
+            </a>{" "}
+            et la{" "}
+            <a href="#" className="text-[#0e59a8] dark:text-blue-400 font-semibold hover:underline">
+              confidentialité
+            </a>
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-3 px-5 bg-[#084685] hover:bg-[#06386b] text-white rounded-lg text-sm font-semibold cursor-pointer transition-all duration-200 active:scale-[0.99] shadow-md shadow-blue-950/15 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-1"
+        >
+          {isLoading ? (
+            <>
+              <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+              <span>Création…</span>
+            </>
+          ) : (
+            <span>S&apos;inscrire</span>
+          )}
+        </button>
+
+        <div className="relative flex items-center py-0.5">
+          <div className="flex-grow border-t border-slate-200 dark:border-border/50" />
+          <span className="shrink-0 mx-3 text-[11px] font-medium text-slate-400 uppercase">ou</span>
+          <div className="flex-grow border-t border-slate-200 dark:border-border/50" />
+        </div>
+
+        <Link
+          to="/login"
+          className="block w-full py-2.5 px-5 border border-slate-300 dark:border-border/60 text-slate-700 dark:text-foreground hover:border-[#084685] hover:text-[#084685] dark:hover:border-blue-400 dark:hover:text-blue-400 rounded-lg text-sm font-medium text-center transition-all duration-200"
+        >
+          Se connecter à un compte existant
+        </Link>
+      </form>
+
+      <p className="mt-4 text-center text-xs text-slate-500 dark:text-muted-foreground">
+        Vous avez déjà un compte ?{" "}
+        <Link
+          to="/login"
+          className="text-[#0e59a8] dark:text-blue-400 font-semibold hover:underline"
+        >
+          Se connecter
+        </Link>
+      </p>
+    </AuthSplitLayout>
   );
 }

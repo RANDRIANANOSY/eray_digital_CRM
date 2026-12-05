@@ -1,11 +1,9 @@
-import { http } from "./http";
+﻿import { store } from "../mock/store";
 import type { UserDto, UserInvitePayload, UserStatus, UserUpdatePayload } from "./types";
 
 export const usersApi = {
-  list: () => http.get<UserDto[]>("/api/users"),
-  invite: (payload: UserInvitePayload) => http.post<UserDto>("/api/users/invite", payload),
-  update: (id: number, payload: UserUpdatePayload) =>
-    http.put<UserDto>(`/api/users/${id}`, payload),
-  setStatus: (id: number, status: UserStatus) =>
-    http.patch<UserDto>(`/api/users/${id}/status`, { status }),
+  list: async (): Promise<UserDto[]> => store.listUsers(),
+  invite: async (payload: UserInvitePayload): Promise<UserDto> => store.inviteUser(payload),
+  update: async (id: number, payload: UserUpdatePayload): Promise<UserDto> => store.updateUser(id, payload),
+  setStatus: async (id: number, status: UserStatus): Promise<UserDto> => store.setUserStatus(id, status),
 };

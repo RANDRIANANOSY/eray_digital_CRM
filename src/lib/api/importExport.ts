@@ -1,15 +1,19 @@
-import { http } from "./http";
+﻿import { store } from "../mock/store";
 import type { ImportResult } from "./types";
 
 export const importExportApi = {
-  importClients: (file: File): Promise<ImportResult> => {
-    const formData = new FormData();
-    formData.append("file", file);
-
-    return http.postForm<ImportResult>("/api/clients/import", formData);
+  importClients: async (file: File): Promise<ImportResult> => {
+    const text = await file.text();
+    return store.importClientsCsv(text);
   },
 
-  exportClients: (): Promise<Blob> => http.getBlob("/api/clients/export"),
+  exportClients: async (): Promise<Blob> => {
+    const csv = store.exportClientsCsv();
+    return new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  },
 
-  exportOpportunities: (): Promise<Blob> => http.getBlob("/api/opportunities/export"),
+  exportOpportunities: async (): Promise<Blob> => {
+    const csv = store.exportOpportunitiesCsv();
+    return new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  },
 };

@@ -1,12 +1,10 @@
-import { buildQuery, http } from "./http";
+﻿import { store } from "../mock/store";
 import type { ActivityDto, ActivityListFilters, ActivityPayload, Paginated } from "./types";
 
 export const activitiesApi = {
-  list: (filters: ActivityListFilters = {}) =>
-    http.get<Paginated<ActivityDto>>(`/api/activities${buildQuery(filters)}`),
-  get: (id: number) => http.get<ActivityDto>(`/api/activities/${id}`),
-  create: (payload: ActivityPayload) => http.post<ActivityDto>("/api/activities", payload),
-  update: (id: number, payload: ActivityPayload) =>
-    http.put<ActivityDto>(`/api/activities/${id}`, payload),
-  remove: (id: number) => http.delete<null>(`/api/activities/${id}`),
+  list: async (filters: ActivityListFilters = {}): Promise<Paginated<ActivityDto>> => store.listActivities(filters),
+  get: async (id: number): Promise<ActivityDto> => store.getActivity(id),
+  create: async (payload: ActivityPayload): Promise<ActivityDto> => store.createActivity(payload),
+  update: async (id: number, payload: ActivityPayload): Promise<ActivityDto> => store.updateActivity(id, payload),
+  remove: async (id: number): Promise<null> => { store.deleteActivity(id); return null; },
 };

@@ -1,12 +1,9 @@
-import { http } from "./http";
+﻿import { store } from "../mock/store";
 import type { ProjectTaskDto, ProjectTaskPayload } from "./types";
 
 export const projectTasksApi = {
-  list: (projectId: number) => http.get<ProjectTaskDto[]>(`/api/projects/${projectId}/tasks`),
-  create: (projectId: number, payload: ProjectTaskPayload) =>
-    http.post<ProjectTaskDto>(`/api/projects/${projectId}/tasks`, payload),
-  update: (projectId: number, id: number, payload: ProjectTaskPayload) =>
-    http.put<ProjectTaskDto>(`/api/projects/${projectId}/tasks/${id}`, payload),
-  remove: (projectId: number, id: number) =>
-    http.delete<null>(`/api/projects/${projectId}/tasks/${id}`),
+  list: async (projectId: number): Promise<ProjectTaskDto[]> => store.listTasks(projectId),
+  create: async (projectId: number, payload: ProjectTaskPayload): Promise<ProjectTaskDto> => store.createTask(projectId, payload),
+  update: async (projectId: number, id: number, payload: ProjectTaskPayload): Promise<ProjectTaskDto> => store.updateTask(projectId, id, payload),
+  remove: async (projectId: number, id: number): Promise<null> => { store.deleteTask(projectId, id); return null; },
 };

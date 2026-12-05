@@ -1,10 +1,9 @@
-import { buildQuery, http } from "./http";
+﻿import { store } from "../mock/store";
 import type { NotificationDto, NotificationListFilters, Paginated } from "./types";
 
 export const notificationsApi = {
-  list: (filters: NotificationListFilters = {}) =>
-    http.get<Paginated<NotificationDto>>(`/api/notifications${buildQuery(filters)}`),
-  unreadCount: () => http.get<{ count: number }>("/api/notifications/unread-count"),
-  markRead: (id: number) => http.patch<NotificationDto>(`/api/notifications/${id}/read`),
-  markAllRead: () => http.patch<{ count: number }>("/api/notifications/read-all"),
+  list: async (filters: NotificationListFilters = {}): Promise<Paginated<NotificationDto>> => store.listNotifications(filters),
+  unreadCount: async (): Promise<{ count: number }> => store.unreadCount(),
+  markRead: async (id: number): Promise<NotificationDto> => store.markRead(id),
+  markAllRead: async (): Promise<{ count: number }> => store.markAllRead(),
 };

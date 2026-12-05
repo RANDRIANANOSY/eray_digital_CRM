@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
-import { members, Member } from "./crm-data";
+﻿import React, { createContext, useContext, useState, useCallback } from "react";
 import { isAuthenticated, getRole, getName } from "./api/auth-storage";
+import { users } from "./mock/data";
 
 export type RoleKey = "admin" | "manager" | "commercial";
 
@@ -10,7 +10,7 @@ export interface AuthUser {
   role: RoleKey;
   team: string;
   initials: string;
-  member: Member;
+  member: { id: string; name: string; role: string; email: string; phone: string; team: string; status: string; initials: string; lastActive: string };
 }
 
 interface AuthContextType {
@@ -23,9 +23,9 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-function mapFrenchRole(role: string): RoleKey {
-  if (role === "Administrateur" || role === "admin") return "admin";
-  if (role === "Manager" || role === "manager") return "manager";
+function mapRole(role: string): RoleKey {
+  if (role === "admin" || role === "Administrateur") return "admin";
+  if (role === "manager" || role === "Manager") return "manager";
   return "commercial";
 }
 
@@ -34,31 +34,26 @@ export function getStoredUser(): AuthUser | null {
   const storedRole = getRole() || "commercial";
   const rawName = getName();
   const storedName = rawName && rawName !== "undefined" ? rawName : "Utilisateur";
-
-  const role = mapFrenchRole(storedRole);
-  const member = members.find(
-    (m) => m.name === storedName || m.email.toLowerCase() === storedName.toLowerCase(),
-  );
-
+  const role = mapRole(storedRole);
+  const u = users.find((m) => m.fullName === storedName || m.email.toLowerCase() === storedName.toLowerCase());
+  const name = u?.fullName || storedName;
   return {
-    name: storedName,
-    email: member?.email || "",
+    name,
+    email: u?.email || "",
     role,
-    team: member?.team || "Non assigné",
-    initials: member?.initials || storedName.slice(0, 2).toUpperCase(),
-    member:
-      member ||
-      ({
-        id: "unknown",
-        name: storedName,
-        role: role === "admin" ? "Administrateur" : role === "manager" ? "Manager" : "Commercial",
-        email: "",
-        phone: "",
-        team: "Non assigné",
-        status: "Actif",
-        initials: storedName.slice(0, 2).toUpperCase(),
-        lastActive: new Date().toISOString(),
-      } as Member),
+    team: u?.team || "Non assigné",
+    initials: name.split(" ").map(s=>s[0]).slice(0,2).join("").toUpperCase(),
+    member: {
+      id: String(u?.id ?? "0"),
+      name,
+      role: role === "admin" ? "Administrateur" : role === "manager" ? "Manager" : "Commercial",
+      email: u?.email || "",
+      phone: u?.phone || "",
+      team: u?.team || "Non assigné",
+      status: "Actif",
+      initials: name.split(" ").map(s=>s[0]).slice(0,2).join("").toUpperCase(),
+      lastActive: "En ligne",
+    },
   };
 }
 
@@ -72,40 +67,18 @@ const EMPTY_AUTH: AuthContextType = {
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => getStoredUser());
-
-  const refreshUser = useCallback(() => {
-    setUser(getStoredUser());
-  }, []);
-
-  if (!user) {
-    return (
-      <AuthContext.Provider value={{ ...EMPTY_AUTH, refreshUser }}>{children}</AuthContext.Provider>
-    );
-  }
-
+  const refreshUser = useCallback(() => { setUser(getStoredUser()); }, []);
+  if (!user) return <AuthContext.Provider value={{ ...EMPTY_AUTH, refreshUser }}>{children}</AuthContext.Provider>;
   const isRole = (...roles: RoleKey[]) => roles.includes(user.role);
-
   const canEditActivity = (activityOrOwner: string | { owner?: string }) => {
-    const owner =
-      typeof activityOrOwner === "string" ? activityOrOwner : activityOrOwner.owner || "";
+    const owner = typeof activityOrOwner === "string" ? activityOrOwner : activityOrOwner.owner || "";
     return user.role === "admin" || user.role === "manager" || owner === user.name;
   };
-
-  const value: AuthContextType = {
-    user,
-    role: user.role,
-    isRole,
-    canEditActivity,
-    refreshUser,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, role: user.role, isRole, canEditActivity, refreshUser }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
+  if (!context) throw new Error("useAuth must be used within an AuthProvider");
   return context;
 }

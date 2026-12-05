@@ -112,10 +112,4 @@ describe("Login Page with Mocked API & Fallbacks", () => {
     cy.get('[role="dialog"]').should("be.visible");
     cy.contains("Mot de passe oublié").should("be.visible");
   });
-
-  it("should support quick login demo credentials fill", () => {
-    cy.contains("yanis@eray.com").click();
-    cy.get('input[id="email"]').should("have.value", "yanis@eray.com");
-    cy.get('input[id="password"]').should("have.value", "Demo1234!");
-  });
 });

@@ -1,13 +1,9 @@
-import { http } from "./http";
+﻿import { store } from "../mock/store";
 import type { MeUpdatePayload, UserDto } from "./types";
 
 export const meApi = {
-  get: () => http.get<UserDto>("/api/me"),
-  update: (payload: MeUpdatePayload) => http.patch<UserDto>("/api/me", payload),
-  uploadAvatar: (file: File) => {
-    const form = new FormData();
-    form.append("photo", file);
-    return http.postForm<UserDto>("/api/me/avatar", form);
-  },
-  removeAvatar: () => http.delete<UserDto>("/api/me/avatar"),
+  get: async (): Promise<UserDto> => store.me(),
+  update: async (payload: MeUpdatePayload): Promise<UserDto> => store.updateMe(payload),
+  uploadAvatar: async (file: File): Promise<UserDto> => store.uploadAvatar(file),
+  removeAvatar: async (): Promise<UserDto> => store.removeAvatar(),
 };

@@ -1,17 +1,10 @@
-import { buildQuery, http } from "./http";
-import type {
-  OpportunityDto,
-  OpportunityListFilters,
-  OpportunityPayload,
-  Paginated,
-} from "./types";
+﻿import { store } from "../mock/store";
+import type { OpportunityDto, OpportunityListFilters, OpportunityPayload, Paginated } from "./types";
 
 export const opportunitiesApi = {
-  list: (filters: OpportunityListFilters = {}) =>
-    http.get<Paginated<OpportunityDto>>(`/api/opportunities${buildQuery(filters)}`),
-  get: (id: number) => http.get<OpportunityDto>(`/api/opportunities/${id}`),
-  create: (payload: OpportunityPayload) => http.post<OpportunityDto>("/api/opportunities", payload),
-  update: (id: number, payload: OpportunityPayload) =>
-    http.put<OpportunityDto>(`/api/opportunities/${id}`, payload),
-  remove: (id: number) => http.delete<null>(`/api/opportunities/${id}`),
+  list: async (filters: OpportunityListFilters = {}): Promise<Paginated<OpportunityDto>> => store.listOpportunities(filters),
+  get: async (id: number): Promise<OpportunityDto> => store.getOpportunity(id),
+  create: async (payload: OpportunityPayload): Promise<OpportunityDto> => store.createOpportunity(payload),
+  update: async (id: number, payload: OpportunityPayload): Promise<OpportunityDto> => store.updateOpportunity(id, payload),
+  remove: async (id: number): Promise<null> => { store.deleteOpportunity(id); return null; },
 };
